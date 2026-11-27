@@ -1,19 +1,5 @@
-/**
- * Hero.jsx – hero + nav, styled with Tailwind utility classes (Tailwind v3.4+ or v4).
- * Look: cream page, Anton headline, yellow pill buttons with hard shadows, tilted sticker and photos, spinning badge.
- *
- * Everything is utilities / arbitrary values. The only plain CSS is the small <style> block at the top:
- * the Google Fonts import and the badge's spin keyframes.
- *
- * Sizing: measured from the 100%-zoom reference at a 1898px-wide viewport, so 1 design px
- * = --s = min(1px, 0.0527vw). At 1898px and wider it is pixel-exact (content stays centred);
- * below that the desktop layout scales down proportionally. Under 768px (Tailwind's `md`) the layout
- * switches to a stacked mobile version. Classes are mobile-first, `md:` adds the desktop layout.
- * Note: inside arbitrary values, "_" is a space (e.g. calc(88_*_var(--s))).
- *
- * Usage:  import Hero from "./components/Hero";   <Hero />
- * Swap the two photos with:  <Hero leftImage="/me.jpg" rightImage="/desk.jpg" />
- */
+import hero1 from "../../assets/hero1.webp"
+import hero2 from "../../assets/hero2.webp"
 
 const css = `
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Gabarito:wght@400;500;600;700&family=Inter:wght@500;600&display=swap');
@@ -86,8 +72,8 @@ export default function Hero({
   copy = "Expert-led nutrition and fitness plans for pregnancy, postpartum and everyday life. Live workouts, custom diet plans and daily WhatsApp check-ins, all at your pace.",
   button = { href: "#plans", label: "See the plans" },
   badgeText = "LIVE WORKOUTS · DIET PLANS · COACHING ·",
-  leftImage = placeholder("#ffd3c2", "#f4a6d7", HEART),
-  rightImage = placeholder("#ffe9a8", "#ffb27a", BELL),
+  leftImage = hero1,
+  rightImage = hero2,
 }) {
   return (
     <section className="relative overflow-hidden bg-[#f5f1ec] text-[#231f20] font-['Gabarito',system-ui,sans-serif] [--s:min(1px,.05269vw)] md:min-h-[calc(1065_*_var(--s))]">
